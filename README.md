@@ -1,48 +1,44 @@
-# Wild Boar Detection — Custom YOLOv5 Computer Vision Pipeline
+# Wild Boar AI Detection & Field Deterrent System (YOLOv5 + Hardware + Telegram)
 
-An end-to-end computer vision project designed to detect wild boars (*Sus scrofa*) in agricultural and field environments using a custom-trained **YOLOv5** object detection model deployed on a local machine via webcam feed.
+An end-to-end agricultural computer vision and hardware deterrent system built to detect wild boars (*Sus scrofa*) day and night, trigger an acoustic deterrent speaker, and send instant bounding-box photo alerts to farmers via **Telegram Bot**.
 
-> **Portfolio & Live Case Studies:** [edykurniawana.github.io](https://edykurniawana.github.io/)
+> **Interactive 7-Photo Gallery & Portfolio:** [edykurniawana.github.io](https://edykurniawana.github.io/)
 
 ## Problem Statement
-Wild boars cause significant crop damage in rural and agricultural areas. Manual monitoring is impractical across wide fields, so this project demonstrates an affordable, real-time computer vision detection pipeline capable of running locally on standard camera/webcam feeds.
+Wild boars cause severe damage to cornfields and farmland, especially at night. Manual guarding is exhausting and unreliable. This project combines a custom-trained **YOLOv5** vision model with a standalone **12V battery-powered field tower** featuring an infrared night illuminator, Bluetooth acoustic deterrent speaker, and live Telegram notifications.
 
 ## Engineering Workflow
-1. **Dataset Collection & Curation:** Collected and curated a large dataset of wild boar images across varied lighting and field angles, removing low-quality or ambiguous samples.
-2. **Annotation & Versioning (Roboflow):** Labeled bounding boxes, exported YOLO-format annotations (`data.yaml`), and applied preprocessing/augmentation for model generalization.
-3. **Model Training (YOLOv5s on Google Colab GPU):**
+1. **Dataset Creation (5,854 Images in Roboflow):** Curated and labeled **5,854** wild boar images across varied field angles and lighting conditions, exported in YOLO format (`data.yaml`).
+2. **Model Training (YOLOv5 on Google Colab T4 GPU):**
    - Base weights: `yolov5s.pt`
-   - Input resolution: `416x416`
-   - Batch size: `16`, Epochs: `50`, cached dataset training
-4. **Local Deployment:** Exported trained weights (`best.pt`) and deployed real-time inference locally on a webcam stream for continuous detection.
+   - Input resolution: `640×640` (and `416×416` fast variant), batch size `16`, `50` epochs.
+3. **Field Hardware & Power Architecture:**
+   - **12V 9Ah Battery (`AM7Z4A`)** inside a lockable weather-protected steel enclosure.
+   - **Buck Converter:** Regulated `12V 2A` rail for the **9-LED Infrared night illuminator** and `12V 5A` rail for the **audio amplifier & deterrent speaker**.
+   - **Live Vision & Alerts:** Webcam feed processed locally by YOLOv5; detections trigger the Bluetooth audio deterrent and immediately send cropped bounding-box alerts (`⚠️ BABI TERDETEKSI!`) to Telegram.
 
 ## Tech Stack
-- **Model & Framework:** Ultralytics YOLOv5, PyTorch
-- **Dataset Management:** Roboflow
-- **Training Environment:** Google Colab (CUDA GPU), Jupyter Notebook
-- **Local Inference:** Python, OpenCV
+- **Computer Vision:** Ultralytics YOLOv5, PyTorch, OpenCV, Roboflow (5,854 annotated images)
+- **Hardware & Power:** 12V 9Ah Battery, Buck Converter, 9-LED Infrared Illuminator, Audio Amplifier + Deterrent Speaker, Steel Enclosure Tower
+- **Alerts & Deployment:** Python, Telegram Bot API, Google Colab (T4 GPU)
 
-## Quick Start (Training & Inference)
-> **Security Note:** Store your Roboflow API key in an environment variable (`ROBOFLOW_API_KEY`) instead of hardcoding it inside the notebook.
+## Quick Start
+> **Security Note:** Store your Roboflow API key in an environment variable (`ROBOFLOW_API_KEY`) rather than hardcoding it in the notebook.
 
 ```bash
-# 1. Clone YOLOv5 and install dependencies
 git clone https://github.com/ultralytics/yolov5
 cd yolov5
 pip install -r requirements.txt
 
-# 2. Train on exported Roboflow dataset
-python train.py --img 416 --batch 16 --epochs 50 --data path/to/data.yaml --weights yolov5s.pt --cache
+# Train on exported dataset
+python train.py --img 640 --batch 16 --epochs 50 --data path/to/data.yaml --weights yolov5s.pt --cache
 
-# 3. Run real-time inference on local webcam (source 0)
-python detect.py --weights runs/train/exp/weights/best.pt --img 416 --conf 0.4 --source 0
+# Run live webcam inference
+python detect.py --weights runs/train/exp/weights/best.pt --img 640 --conf 0.5 --source 0
 ```
-
-## Repository Contents
-- `babi_hutan_yolo_detection.ipynb` — Complete Colab notebook covering environment setup, dataset download, and YOLOv5 training.
 
 ---
 
 ### Author
 **Edy Kurniawan Aksan** — Electrical Engineering | Computer Vision, Python Automation & Web Monitoring  
-Portfolio: [edykurniawana.github.io](https://edykurniawana.github.io/) • LinkedIn: [edy-kurniawan-a-](https://www.linkedin.com/in/edy-kurniawan-a-/)
+Portfolio: [edykurniawana.github.io](https://edykurniawana.github.io/) • Upwork: [Profile](https://www.upwork.com/freelancers/~011f4b1a434345fafd) • Email: `edykurniawanelektronika@gmail.com`
